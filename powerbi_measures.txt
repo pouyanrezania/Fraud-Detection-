@@ -1,0 +1,23 @@
+Total Transactions =
+COUNTROWS(fraud_prediction_results)
+
+Total Fraud =
+CALCULATE(
+    COUNTROWS(fraud_prediction_results),
+    fraud_prediction_results[Actual_Class] = 1
+)
+
+Fraud Percentage =
+DIVIDE(
+    [Total Fraud],
+    [Total Transactions]
+) * 100
+
+Average Amount =
+AVERAGE(fraud_prediction_results[Amount])
+
+Predicted Fraud =
+CALCULATE(
+    COUNTROWS(fraud_prediction_results),
+    fraud_prediction_results[Predicted_Class] = 1
+)
