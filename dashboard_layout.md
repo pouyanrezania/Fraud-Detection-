@@ -1,6 +1,6 @@
-# Simple Power BI Dashboard Layout
+# Power BI Dashboard Layout
 
-Pouyan can import `data/fraud_prediction_results.csv` to Power BI.
+ import `data/fraud_prediction_results.csv` to Power BI.
 
 ## Top Cards
 
