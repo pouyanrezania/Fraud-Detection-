@@ -12,12 +12,22 @@ I kept the latest 20% untouched for testing and focused on analyst workload and 
 
 ## Project workflow
 
-1. Define the business question and select source fields.
-2. Check input quality, keys, dates, and missing values.
-3. Prepare features or aggregate data at the required level.
-4. Apply the method and compare against a reference.
-5. Evaluate results and document limitations.
-6. Export reproducible outputs.
+1. Read the public ULB/Worldline transactions and sort stably by `Time`.
+2. Split records chronologically into 60% training, 20% validation and 20% held-out testing.
+3. Compare class-weighted logistic regression and histogram gradient boosting using validation average precision.
+4. Use the chosen model to rank test transactions and create fixed review-capacity queues.
+5. Compare fraud found and false alarms with amount-only and first-come review baselines.
+6. Run calibration, error audits, duplicate sensitivity and time-window checks as separate retrospective analyses.
+
+## Key code decisions
+
+- `sort_values("Time"`: Sorting by elapsed time gives an ordered evaluation rather than randomly mixing earlier and later transactions.
+- `average_precision_score`: Average precision focuses on ranking rare fraud labels, which is more informative here than overall accuracy.
+- `class_weight="balanced"`: Adjusts the logistic model's training loss for the severe imbalance between fraud and nonfraud labels.
+- `HistGradientBoostingClassifier`: Provides a nonlinear alternative to compare with the simpler linear model.
+- `np.ceil(`: Rounds review capacity up to a whole number of transactions, because a partial alert cannot be reviewed.
+- `roc_auc_score`: Measures ranking across thresholds, while review-budget metrics show the actual analyst workload.
+- `Brier`: A probability error metric; raw ranking scores should not automatically be treated as calibrated risk.
 
 ## Main source file: `real_data_risk.py`
 
@@ -35,9 +45,9 @@ The table follows the actual file **line by line**, including imports, comments 
 | 8 | ` ` | Blank line separating logical steps for readability. |
 | 9 | `import numpy as np` | Imports numpy as np for the data-processing or program operations used below. |
 | 10 | `import pandas as pd` | Imports pandas as pd for the data-processing or program operations used below. |
-| 11 | `from sklearn.ensemble import HistGradientBoostingClassifier` | Imports HistGradientBoostingClassifier from sklearn.ensemble so this script can use those functions or models. |
+| 11 | `from sklearn.ensemble import HistGradientBoostingClassifier` | Provides a nonlinear alternative to compare with the simpler linear model. |
 | 12 | `from sklearn.linear_model import LogisticRegression` | Imports LogisticRegression from sklearn.linear_model so this script can use those functions or models. |
-| 13 | `from sklearn.metrics import average_precision_score, roc_auc_score, brier_score_loss` | Imports average_precision_score, roc_auc_score, brier_score_loss from sklearn.metrics so this script can use those functions or models. |
+| 13 | `from sklearn.metrics import average_precision_score, roc_auc_score, brier_score_loss` | Average precision focuses on ranking rare fraud labels, which is more informative here than overall accuracy. |
 | 14 | `from sklearn.pipeline import make_pipeline` | Imports make_pipeline from sklearn.pipeline so this script can use those functions or models. |
 | 15 | `from sklearn.preprocessing import StandardScaler` | Imports StandardScaler from sklearn.preprocessing so this script can use those functions or models. |
 | 16 | ` ` | Blank line separating logical steps for readability. |
@@ -57,7 +67,7 @@ The table follows the actual file **line by line**, including imports, comments 
 | 30 | `        raise ValueError("Feature values must be finite")` | Stops the analysis with ValueError("Feature values must be finite") rather than continuing with invalid input. |
 | 31 | `    if (data.Amount &lt; 0).any():` | Checks (data.Amount < 0).any(); the following indented lines run only when the condition is true. |
 | 32 | `        raise ValueError("Transaction amounts must be nonnegative")` | Stops the analysis with ValueError("Transaction amounts must be nonnegative") rather than continuing with invalid input. |
-| 33 | `    return data.sort_values("Time", kind="stable").reset_index(drop=True)` | Returns data.sort_values("Time", kind="stable").reset_index(drop=True) to the caller as the result of this helper. |
+| 33 | `    return data.sort_values("Time", kind="stable").reset_index(drop=True)` | Sorting by elapsed time gives an ordered evaluation rather than randomly mixing earlier and later transactions. |
 | 34 | ` ` | Blank line separating logical steps for readability. |
 | 35 | ` ` | Blank line separating logical steps for readability. |
 | 36 | `def split_by_time(data):` | Starts the split_by_time helper function; its following indented lines implement this step. |
@@ -79,7 +89,7 @@ The table follows the actual file **line by line**, including imports, comments 
 | 52 | `    fraud_count = int(ranked.Class.sum())` | Assigns the expression int(ranked.Class.sum()) to fraud_count; this prepares a value used by the next analysis step. |
 | 53 | `    rows = []` | Assigns the expression [] to rows; this prepares a value used by the next analysis step. |
 | 54 | `    for share in capacities:` | Loops over capacities, assigning each item to share so the same operation runs for every item. |
-| 55 | `        count = max(1, int(np.ceil(len(ranked) * share)))` | Assigns the expression max(1, int(np.ceil(len(ranked) * share))) to count; this prepares a value used by the next analysis step. |
+| 55 | `        count = max(1, int(np.ceil(len(ranked) * share)))` | Rounds review capacity up to a whole number of transactions, because a partial alert cannot be reviewed. |
 | 56 | `        chosen = ranked.head(count)` | Assigns the expression ranked.head(count) to chosen; this prepares a value used by the next analysis step. |
 | 57 | `        caught = int(chosen.Class.sum())` | Assigns the expression int(chosen.Class.sum()) to caught; this prepares a value used by the next analysis step. |
 | 58 | `        rows.append({` | Begins a multiline expression; the following lines supply its arguments or values. |
@@ -126,15 +136,15 @@ The table follows the actual file **line by line**, including imports, comments 
 | 99 | `def evaluate(data, output):` | Starts the evaluate helper function; its following indented lines implement this step. |
 | 100 | `    train, valid, test = split_by_time(data)` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
 | 101 | `    models = {` | Assigns the expression { to models; this prepares a value used by the next analysis step. |
-| 102 | `        "logistic": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1500, class_weight="balanced")),` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
-| 103 | `        "hist_gradient_boosting": HistGradientBoostingClassifier(max_iter=120, max_leaf_nodes=15, l2_regularization=1, random_state=42),` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
+| 102 | `        "logistic": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1500, class_weight="balanced")),` | Adjusts the logistic model's training loss for the severe imbalance between fraud and nonfraud labels. |
+| 103 | `        "hist_gradient_boosting": HistGradientBoostingClassifier(max_iter=120, max_leaf_nodes=15, l2_regularization=1, random_state=42),` | Provides a nonlinear alternative to compare with the simpler linear model. |
 | 104 | `    }` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
 | 105 | `    # Select a model using validation data only. Never select on the test set.` | Documents the reason for the next operation:  |
 | 106 | `    scored = []` | Assigns the expression [] to scored; this prepares a value used by the next analysis step. |
 | 107 | `    for name, model in models.items():` | Loops over models.items(), assigning each item to name, model so the same operation runs for every item. |
 | 108 | `        model.fit(train[FEATURES], train.Class)` | Fits model on the specified training inputs and labels; this is the learning step. |
 | 109 | `        probability = model.predict_proba(valid[FEATURES])[:, 1]` | Computes predicted class probabilities and stores them in probability for ranking or evaluation. |
-| 110 | `        scored.append((average_precision_score(valid.Class, probability), name, model))` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
+| 110 | `        scored.append((average_precision_score(valid.Class, probability), name, model))` | Average precision focuses on ranking rare fraud labels, which is more informative here than overall accuracy. |
 | 111 | `    _, winner, model = max(scored, key=lambda row: row[0])` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
 | 112 | `    scores = model.predict_proba(test[FEATURES])[:, 1]` | Computes predicted class probabilities and stores them in scores for ranking or evaluation. |
 | 113 | `    results = {` | Assigns the expression { to results; this prepares a value used by the next analysis step. |
@@ -146,8 +156,8 @@ The table follows the actual file **line by line**, including imports, comments 
 | 119 | `        "test_fraud": int(test.Class.sum()),` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
 | 120 | `        "selected_model": winner,` | Specifies a named input field, output column, option, or text value used by the surrounding statement. |
 | 121 | `        "validation_average_precision": round(max(row[0] for row in scored), 6),` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
-| 122 | `        "test_average_precision": round(float(average_precision_score(test.Class, scores)), 6),` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
-| 123 | `        "test_roc_auc": round(float(roc_auc_score(test.Class, scores)), 6),` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
+| 122 | `        "test_average_precision": round(float(average_precision_score(test.Class, scores)), 6),` | Average precision focuses on ranking rare fraud labels, which is more informative here than overall accuracy. |
+| 123 | `        "test_roc_auc": round(float(roc_auc_score(test.Class, scores)), 6),` | Measures ranking across thresholds, while review-budget metrics show the actual analyst workload. |
 | 124 | `        "test_brier_score": round(float(brier_score_loss(test.Class, scores)), 6),` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
 | 125 | `        "test_fraud_rate": round(float(test.Class.mean()), 6),` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
 | 126 | `    }` | Closes or separates the multiline expression begun above; it does not run a separate analysis step. |
