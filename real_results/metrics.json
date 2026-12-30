@@ -1,0 +1,20 @@
+{
+  "dataset_rows": 284807,
+  "dataset_fraud": 492,
+  "train_rows": 170884,
+  "validation_rows": 56961,
+  "test_rows": 56962,
+  "train_fraud": 360,
+  "validation_fraud": 57,
+  "test_fraud": 75,
+  "selected_model": "logistic",
+  "validation_average_precision": 0.771877,
+  "test_average_precision": 0.743626,
+  "test_roc_auc": 0.982026,
+  "test_brier_score": 0.022732,
+  "test_fraud_rate": 0.001317,
+  "validation_models": {
+    "logistic": 0.771877,
+    "hist_gradient_boosting": 0.621833
+  }
+}
