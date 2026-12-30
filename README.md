@@ -2,6 +2,19 @@
 
 I am expanding this project from a small synthetic fraud-alert exercise into a reproducible study using anonymized transactions collected by Worldline and ULB. My goal is to connect fraud predictions to the practical decisions made by a financial risk team: how many transactions to review, how many frauds may be found, and how many legitimate customers may be flagged.
 
+## Reproduce the full analysis with one command
+
+Download the original [ULB / Worldline CSV](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), install dependencies, and run:
+
+```bash
+python -m pip install -r requirements.txt
+python run_all.py /path/to/creditcard.csv --output analysis_output
+```
+
+This generates the model comparison, review-budget table, offline HTML dashboard, calibration audit, error analysis with bootstrap intervals, time-window stability, and duplicate-row sensitivity results. The `run_manifest.json` file lists the generated outputs and the program checks key counts for consistency. The original CSV is **not committed** to GitHub.
+
+The automated GitHub Actions smoke test uses a **synthetic fixture** to verify that the scripts work together. The published measured results in this repository come from the separately executed historical public dataset, not the fixture.
+
 ## For hiring managers and risk teams
 
 **[Read the one-page risk decision memo](RISK_DECISION_MEMO.md)** for the business question, measured review workload, failure modes, and proposed monitoring plan. This project evaluates **human review prioritization**, not automated transaction blocking or claimed financial savings.
