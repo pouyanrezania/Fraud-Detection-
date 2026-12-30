@@ -1,10 +1,10 @@
 # Credit Card Fraud Detection | From Model Scores to Review Decisions
 
-**[Step by Step](step%20by%20step.md)**
+[My interview walkthrough](step%20by%20step.md) · [Portfolio](https://github.com/pouyanrezania)
 
-**A reproducible financial-risk analytics project using 284,807 historical credit-card transactions.**
+I used 284,807 historical card transactions to test a fixed review limit.
 
-I wanted to answer a practical question: **If a fraud team can review only a small number of payments, which transactions should it look at first?** I trained and compared fraud-ranking models, evaluated the workload at different review budgets, and checked where the results may be unreliable.
+Which payments should an analyst check first? I trained and compared fraud-ranking models, evaluated the workload at different review budgets, and checked where the results may be unreliable.
 
 ## Results at a glance
 
@@ -56,7 +56,7 @@ python run_all.py /path/to/creditcard.csv --output analysis_output
 
 The pipeline creates model comparisons, a local HTML dashboard, calibration metrics, an error audit, bootstrap intervals, time-window results, and duplicate-row sensitivity results. See [the pipeline code](run_all.py) and [real-data guide](REAL_DATA.md). The source CSV is not committed to this repository.
 
-**Validation:** GitHub Actions runs unit tests, consistency checks for published results, and a full-pipeline smoke test using a **synthetic fixture**. Synthetic test outcomes are never presented as real-data model performance.
+For validation, GitHub Actions runs unit tests, consistency checks for published results, and a full-pipeline smoke test using a **synthetic fixture**. Synthetic test outcomes are never presented as real-data model performance.
 
 ## Methods and limitations
 
