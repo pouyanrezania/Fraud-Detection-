@@ -1,0 +1,31 @@
+name: Validate fraud model
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q fraud_model.py
+      - run: python fraud_model.py | tee model_output.txt
+      - name: Check expected sample results
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import pandas as pd
+          output = Path('model_output.txt').read_text()
+          assert 'Test rows: 625 Positive labels: 32' in output, output
+          assert 'ROC-AUC 0.7243' in output, output
+          rows = pd.read_csv('fraud_prediction_results.csv')
+          assert len(rows) == 625
+          assert rows.Transaction_ID.is_unique
+          assert rows.Actual_Class.sum() == 32
+          assert rows.Predicted_Class.eq(rows.Fraud_Probability >= 0.5).all()
+          print('Fraud sample checks passed')
+          PY
