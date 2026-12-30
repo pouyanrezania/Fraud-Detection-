@@ -57,3 +57,17 @@ jobs:
           assert all(0 <= row['brier'] <= 1 for row in results)
           print('Calibration fixture checks passed')
           PY
+      - name: Test error audit pipeline on synthetic fixture
+        run: |
+          python error_audit.py test_output/fixture.csv --output test_output/error
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path('test_output/error/error_audit.json').read_text())
+          assert r['alerts'] == 1
+          assert r['true_positives'] + r['false_positives'] == r['alerts']
+          assert r['true_positives'] + r['false_negatives'] == r['test_fraud']
+          assert len(r['bootstrap_recall_95pct']) == 3
+          assert Path('test_output/error/amount_band_audit.csv').is_file()
+          print('Error audit checks passed')
+          PY
