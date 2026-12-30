@@ -1,5 +1,7 @@
 # Credit Card Fraud Detection | From Model Scores to Review Decisions
 
+**[Interview walkthrough + line-by-line explanation of the main Python script](INTERVIEW_CODE_WALKTHROUGH.md)**
+
 **A reproducible financial-risk analytics project using 284,807 historical credit-card transactions.**
 
 I wanted to answer a practical question: **If a fraud team can review only a small number of payments, which transactions should it look at first?** I trained and compared fraud-ranking models, evaluated the workload at different review budgets, and checked where the results may be unreliable.
