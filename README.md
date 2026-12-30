@@ -19,6 +19,10 @@ I reran the original ULB data after removing **1,081 exact duplicate rows**. Hel
 
 The calibration audit also exposed a serious limitation: the original model's mean test score was **7.07%** against a measured fraud rate of **0.132%**. Its scores should **not** be interpreted as reliable fraud probabilities. See the [measured sensitivity and calibration report](SENSITIVITY_REPORT.md), [results JSON](sensitivity_metrics.json), and [calibration bins](calibration_deciles.csv).
 
+## Calibrating risk probabilities
+
+I tested validation-only Platt calibration on the original real dataset. The held-out Brier score improved from **0.02273** to **0.000457**, while the model still placed **64 of 75 fraud cases** in the top 0.5% review queue. This is evidence of better historical probability estimates, not proof of deployment readiness. The small number of fraud cases and possible changes in fraud prevalence remain important limits. See [calibration experiment and caveats](CALIBRATION_REPORT.md), [reproducible code](calibration.py), and [measured metrics](calibration_comparison.json).
+
 ## Earlier synthetic proof of concept
 
 # Payment Fraud Detection | Which Alerts Are Worth Reviewing?
