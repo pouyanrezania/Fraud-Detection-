@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="536" viewBox="0 0 1040 536" role="img"><title>Credit card fraud review at four queue sizes</title>
+<rect x="0" y="0" width="1040" height="536" rx="18" fill="#0c2036"/>
+<text x="34" y="44" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#f4f9ff" text-anchor="start">Credit Card Fraud Detection</text>
+<text x="1002" y="42" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#66e3ca" text-anchor="end">POUYAN REZANIA</text>
+<text x="35" y="78" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#b4c9dd" text-anchor="start">56,962 test transactions    /    75 labeled fraud cases    /    0.5% review capacity</text>
+<rect x="34" y="103" width="234" height="105" rx="10" fill="#193551"/>
+<text x="52" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">Sent for review</text>
+<text x="52" y="185" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#f4f9ff" text-anchor="start">285</text>
+<rect x="280" y="103" width="234" height="105" rx="10" fill="#193551"/>
+<text x="298" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">Fraud cases found</text>
+<text x="298" y="185" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#66e3ca" text-anchor="start">64 of 75</text>
+<rect x="526" y="103" width="234" height="105" rx="10" fill="#193551"/>
+<text x="544" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">False alarms</text>
+<text x="544" y="185" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#ffc489" text-anchor="start">221</text>
+<rect x="772" y="103" width="234" height="105" rx="10" fill="#193551"/>
+<text x="790" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">Recall</text>
+<text x="790" y="185" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#66e3ca" text-anchor="start">85.3%</text>
+<text x="34" y="252" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#f4f9ff" text-anchor="start">Transactions reviewed</text>
+<text x="285" y="252" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#f4f9ff" text-anchor="start">Fraud cases found out of 75</text>
+<text x="1000" y="252" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#f4f9ff" text-anchor="end">False alarms</text>
+<text x="36" y="294" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">57</text>
+<text x="145" y="294" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">0.1%</text>
+<rect x="285" y="278" width="453" height="16" rx="5" fill="#254361"/>
+<rect x="285" y="278" width="308" height="16" rx="5" fill="#89aedd"/>
+<text x="761" y="294" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">51</text>
+<text x="999" y="294" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#f4f9ff" text-anchor="end">6</text>
+<text x="36" y="335" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#66e3ca" text-anchor="start">285</text>
+<text x="145" y="335" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">0.5%</text>
+<rect x="285" y="319" width="453" height="16" rx="5" fill="#254361"/>
+<rect x="285" y="319" width="387" height="16" rx="5" fill="#66e3ca"/>
+<text x="761" y="335" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#66e3ca" text-anchor="start">64</text>
+<text x="999" y="335" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#f4f9ff" text-anchor="end">221</text>
+<text x="36" y="376" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">570</text>
+<text x="145" y="376" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">1.0%</text>
+<rect x="285" y="360" width="453" height="16" rx="5" fill="#254361"/>
+<rect x="285" y="360" width="393" height="16" rx="5" fill="#89aedd"/>
+<text x="761" y="376" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">65</text>
+<text x="999" y="376" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#f4f9ff" text-anchor="end">505</text>
+<text x="36" y="417" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">1,140</text>
+<text x="145" y="417" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">2.0%</text>
+<rect x="285" y="401" width="453" height="16" rx="5" fill="#254361"/>
+<rect x="285" y="401" width="399" height="16" rx="5" fill="#89aedd"/>
+<text x="761" y="417" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">66</text>
+<text x="999" y="417" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#f4f9ff" text-anchor="end">1,074</text>
+<rect x="34" y="440" width="972" height="2" rx="0" fill="#284660"/>
+<text x="35" y="479" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#66e3ca" text-anchor="start">Doubling the queue from 285 to 570 added one fraud case and 284 false alarms.</text>
+<text x="35" y="512" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#b4c9dd" text-anchor="start">ULB / Worldline   ·   September 2013   ·   Historical test   ·   Class-weighted logistic regression</text>
+</svg>
