@@ -1,8 +1,12 @@
 """Small deterministic tests; these do not substitute for real-data validation."""
 import unittest
+import json
+import tempfile
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from real_data_risk import review_table, split_by_time, compare_review_policies, scenario_costs
+from risk_dashboard import build_report
 
 
 class RiskTests(unittest.TestCase):
@@ -28,6 +32,23 @@ class RiskTests(unittest.TestCase):
                                   missed_fraud_cost=200, false_alarm_cost=10)
         self.assertEqual(scenario.loc[scenario.policy == "model", "hypothetical_cost"].iloc[0], 10)
         self.assertEqual(scenario.loc[scenario.policy == "amount_only", "hypothetical_cost"].iloc[0], 220)
+
+    def test_dashboard_from_saved_results(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "metrics.json").write_text(json.dumps({
+                "test_rows": 4, "test_fraud": 2, "selected_model": "logistic",
+                "test_average_precision": 0.8, "test_roc_auc": 0.9,
+                "test_fraud_rate": 0.5,
+            }))
+            frame = pd.DataFrame({"Amount": [100, 20, 30, 40], "Class": [0, 1, 0, 1]})
+            table = compare_review_policies(frame, np.array([0.1, 0.9, 0.2, 0.8]), (0.5,))
+            table.to_csv(folder / "review_capacity.csv", index=False)
+            scenario_costs(table, 2, 5, 200, 10).to_csv(
+                folder / "hypothetical_cost_scenario.csv", index=False)
+            output = build_report(folder)
+            self.assertIn("Fraud Review Capacity", output.read_text())
+            self.assertIn("Not measured savings", output.read_text())
 
     def test_time_ordered_split(self):
         frame = pd.DataFrame({"Time": range(20), "Class": [0, 1] * 10})
