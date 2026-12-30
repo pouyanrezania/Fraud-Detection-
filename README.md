@@ -12,6 +12,13 @@ I added a separate [real-data experiment and reproducibility guide](REAL_DATA.md
 
 See [verified results, baselines and limitations](VERIFIED_RESULTS.md), [measured metrics](real_results/metrics.json) and [review-capacity results](real_results/review_capacity.csv).
 
+
+## Robustness and calibration audit
+
+I reran the original ULB data after removing **1,081 exact duplicate rows**. Held-out average precision changed from **0.7436 to 0.7475**, while recall in the top 0.5% review queue stayed near **85%**. This suggests the ranking result is not driven solely by exact duplicate rows, although the two test sets are not identical.
+
+The calibration audit also exposed a serious limitation: the original model's mean test score was **7.07%** against a measured fraud rate of **0.132%**. Its scores should **not** be interpreted as reliable fraud probabilities. See the [measured sensitivity and calibration report](SENSITIVITY_REPORT.md), [results JSON](sensitivity_metrics.json), and [calibration bins](calibration_deciles.csv).
+
 ## Earlier synthetic proof of concept
 
 # Payment Fraud Detection | Which Alerts Are Worth Reviewing?
