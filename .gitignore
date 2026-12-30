@@ -4,3 +4,4 @@ creditcard.csv
 __pycache__/
 .pytest_cache/
 test_output/
+analysis_output/
