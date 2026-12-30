@@ -2,6 +2,10 @@
 
 I am expanding this project from a small synthetic fraud-alert exercise into a reproducible study using anonymized transactions collected by Worldline and ULB. My goal is to connect fraud predictions to the practical decisions made by a financial risk team: how many transactions to review, how many frauds may be found, and how many legitimate customers may be flagged.
 
+## For hiring managers and risk teams
+
+**[Read the one-page risk decision memo](RISK_DECISION_MEMO.md)** for the business question, measured review workload, failure modes, and proposed monitoring plan. This project evaluates **human review prioritization**, not automated transaction blocking or claimed financial savings.
+
 ## Real transaction analysis
 
 **Source:** [Worldline / ULB credit card fraud dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). The published dataset has 284,807 transactions, including 492 labeled frauds. These are source statistics, not results from my model.
