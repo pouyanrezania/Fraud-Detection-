@@ -1,6 +1,6 @@
 # Credit Card Fraud Detection | From Model Scores to Review Decisions
 
-**[Interview walkthrough + line-by-line explanation of the main Python script](INTERVIEW_CODE_WALKTHROUGH.md)**
+**[Project and Code Explain Step by Step](project%20and%20code%20explain%20step%20by%20step.md)**
 
 **A reproducible financial-risk analytics project using 284,807 historical credit-card transactions.**
 
