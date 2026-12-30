@@ -2,7 +2,7 @@
 import unittest
 import numpy as np
 import pandas as pd
-from real_data_risk import review_table, split_by_time
+from real_data_risk import review_table, split_by_time, compare_review_policies, scenario_costs
 
 
 class RiskTests(unittest.TestCase):
@@ -14,6 +14,20 @@ class RiskTests(unittest.TestCase):
         self.assertEqual(result.fraud_found.tolist(), [1, 2])
         self.assertEqual(result.false_alarms.tolist(), [0, 0])
         self.assertEqual(result.fraud_amount_flagged.tolist(), [20, 60])
+
+    def test_policy_baselines_and_cost_scenario(self):
+        frame = pd.DataFrame({"Amount": [100, 20, 30, 40], "Class": [0, 1, 0, 1]})
+        scores = np.array([0.1, 0.9, 0.2, 0.8])
+        table = compare_review_policies(frame, scores, capacities=(0.5,))
+        self.assertEqual(set(table.policy), {"model", "amount_only", "first_come"})
+        model = table.loc[table.policy == "model"].iloc[0]
+        amount = table.loc[table.policy == "amount_only"].iloc[0]
+        self.assertEqual(model.fraud_found, 2)
+        self.assertEqual(amount.fraud_found, 1)
+        scenario = scenario_costs(table, total_fraud=2, review_cost=5,
+                                  missed_fraud_cost=200, false_alarm_cost=10)
+        self.assertEqual(scenario.loc[scenario.policy == "model", "hypothetical_cost"].iloc[0], 10)
+        self.assertEqual(scenario.loc[scenario.policy == "amount_only", "hypothetical_cost"].iloc[0], 220)
 
     def test_time_ordered_split(self):
         frame = pd.DataFrame({"Time": range(20), "Class": [0, 1] * 10})
