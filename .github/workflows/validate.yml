@@ -85,3 +85,17 @@ jobs:
           assert Path('test_output/time/summary.json').is_file()
           print('Time-window pipeline passed')
           PY
+      - name: Test full one-command pipeline on synthetic fixture
+        run: |
+          python run_all.py test_output/fixture.csv --output test_output/full_run --bootstraps 20
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          folder = Path('test_output/full_run')
+          manifest = json.loads((folder / 'run_manifest.json').read_text())
+          assert manifest['source_rows'] == 400
+          assert manifest['source_fraud'] > 0
+          for relative in manifest['outputs'].values():
+              assert (folder / relative).is_file(), relative
+          print('Full pipeline fixture passed. Not a real-data benchmark.')
+          PY
