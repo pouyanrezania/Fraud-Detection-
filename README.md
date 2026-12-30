@@ -15,6 +15,10 @@ This generates the model comparison, review-budget table, offline HTML dashboard
 
 The automated GitHub Actions smoke test uses a **synthetic fixture** to verify that the scripts work together. The published measured results in this repository come from the separately executed historical public dataset, not the fixture.
 
+## Model transparency and safe use
+
+The [model card](MODEL_CARD.md) explains the dataset, features, chronological splits, performance, uncertainty, limitations, and why this model must **not** be used to automatically decline payments. The [risk decision memo](RISK_DECISION_MEMO.md) translates the evidence into a human-review proposal.
+
 ## For hiring managers and risk teams
 
 **[Read the one-page risk decision memo](RISK_DECISION_MEMO.md)** for the business question, measured review workload, failure modes, and proposed monitoring plan. This project evaluates **human review prioritization**, not automated transaction blocking or claimed financial savings.
