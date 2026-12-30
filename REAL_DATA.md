@@ -25,7 +25,7 @@ This is a **ranking and review-capacity** exercise. It does not estimate actual 
 
 The original CSV is intentionally not committed to GitHub. The script validates required fields and uses chronological 60% training, 20% validation, and 20% testing. It compares a logistic regression baseline with a histogram gradient boosting model, chooses by validation average precision, and evaluates the selected model once on the held-out test period.
 
-The test results are **not published yet**. They must be produced by running the original dataset through the script. Do not confuse the earlier 2,500-row synthetic exercise with this real-data analysis.
+The original dataset has now been executed. See [VERIFIED_RESULTS.md](VERIFIED_RESULTS.md) for held-out results, source checks, operational comparisons and limitations. Do not confuse the earlier 2,500-row synthetic exercise with this real-data analysis.
 
 ## How I would use the findings at work
 
