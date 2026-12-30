@@ -45,3 +45,15 @@ jobs:
           assert build_report(folder).is_file()
           print('End-to-end fixture passed. No real-data claims.')
           PY
+      - name: Check validation-only probability calibration
+        run: |
+          python calibration.py test_output/fixture.csv --output test_output/calibration
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          results = json.loads(Path('test_output/calibration/calibration_comparison.json').read_text())
+          assert len(results) == 2
+          assert results[0]['test_rows'] == 80
+          assert all(0 <= row['brier'] <= 1 for row in results)
+          print('Calibration fixture checks passed')
+          PY
