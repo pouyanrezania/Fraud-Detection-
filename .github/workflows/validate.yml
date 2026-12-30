@@ -31,3 +31,17 @@ jobs:
           PY
       - name: Test risk ranking and time split
         run: python -m unittest discover -s tests -v
+      - name: End-to-end pipeline on generated fixture
+        run: |
+          python tests/make_fixture.py
+          python real_data_risk.py test_output/fixture.csv --output test_output/results
+          python - <<'PY'
+          from pathlib import Path
+          from risk_dashboard import build_report
+          folder = Path('test_output/results')
+          assert (folder / 'metrics.json').is_file()
+          assert (folder / 'review_capacity.csv').is_file()
+          assert (folder / 'hypothetical_cost_scenario.csv').is_file()
+          assert build_report(folder).is_file()
+          print('End-to-end fixture passed. No real-data claims.')
+          PY
