@@ -23,6 +23,10 @@ The calibration audit also exposed a serious limitation: the original model's me
 
 I tested validation-only Platt calibration on the original real dataset. The held-out Brier score improved from **0.02273** to **0.000457**, while the model still placed **64 of 75 fraud cases** in the top 0.5% review queue. This is evidence of better historical probability estimates, not proof of deployment readiness. The small number of fraud cases and possible changes in fraud prevalence remain important limits. See [calibration experiment and caveats](CALIBRATION_REPORT.md), [reproducible code](calibration.py), and [measured metrics](calibration_comparison.json).
 
+## Error analysis and uncertainty
+
+At a 0.5% review budget on the real held-out data, the calibrated model ranked **64 of 75 fraud cases** in **285 alerts**, leaving **11 missed frauds** and **221 false alarms**. A 400-resample bootstrap gave a **77.5%–92.9%** percentile interval for recall, subject to iid-resampling limitations. I also audited missed frauds by transaction-amount band. See [error analysis and operational interpretation](ERROR_AUDIT.md), [reproducible script](error_audit.py), and [measured outputs](error_results/error_audit.json).
+
 ## Earlier synthetic proof of concept
 
 # Payment Fraud Detection | Which Alerts Are Worth Reviewing?
