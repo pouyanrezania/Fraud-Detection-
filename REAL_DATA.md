@@ -40,3 +40,22 @@ A transaction amount flagged as fraudulent is **not the same as prevented loss**
 For an additional large, industry-sourced benchmark, the IEEE-CIS / Vesta dataset contains 590,540 labeled training transactions, but access and reuse are subject to Kaggle competition rules. It is a potential second phase, not an analyzed dataset in this repository.
 
 IEEE-CIS source: https://www.kaggle.com/competitions/ieee-fraud-detection/data
+
+
+## Risk policy comparison
+
+The script now compares three ways to choose which transactions a reviewer sees:
+
+1. **Model score:** review the highest fraud scores first.
+2. **Amount only:** review the highest-value transactions first, without a predictive model.
+3. **First come:** review the earliest transactions in the test period.
+
+All three policies use the same review budget. The comparison exports `review_capacity.csv`, including precision lift over the fraud rate in the test period. A useful model should be compared with simple operational alternatives, not just with another algorithm.
+
+The script also exports `hypothetical_cost_scenario.csv`. Its default inputs are **5 cost units per reviewed alert, 200 cost units per missed labeled fraud, and 10 cost units per false alarm**. These numbers are deliberately hypothetical and can be changed in the Python script. They are not euros, dollars, actual chargebacks, recovered funds, or measured savings. The output is only a sensitivity exercise showing how an operational choice might change under different assumed costs.
+
+## Validation status
+
+GitHub Actions runs the synthetic example and unit tests, including the policy and cost arithmetic. This verifies that the code runs and the small test cases behave as expected. It **does not** validate real-world predictive performance. That requires the original ULB CSV and an executed, held-out evaluation.
+
+Before treating this as a company-ready solution, I would also investigate duplicate or related transactions across time splits, score calibration, review delays, changes in fraud prevalence, and whether delayed labels would have been known at decision time. The published data lacks customer and merchant identifiers, so several of these checks cannot be completed with this dataset alone.
