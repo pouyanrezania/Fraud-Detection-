@@ -6,6 +6,10 @@ I used 284,807 historical card transactions to test a fixed review limit.
 
 Which payments should an analyst check first? I trained and compared fraud-ranking models, evaluated the workload at different review budgets, and checked where the results may be unreliable.
 
+![Fraud detection dashboard comparing review capacity, recall and false alarms](real_results/review.svg)
+
+[Dashboard file](real_results/risk_dashboard.html) · [Source data for the chart](real_results/review_capacity.csv) · [Rebuild the chart](real_results/make_preview.py)
+
 ## Results at a glance
 
 | Held-out test measure | Result |
