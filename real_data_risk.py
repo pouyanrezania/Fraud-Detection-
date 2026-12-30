@@ -26,6 +26,8 @@ def read_data(path):
         raise ValueError("Missing values need investigation before training")
     if not data.Class.isin([0, 1]).all():
         raise ValueError("Class must contain only 0 and 1")
+    if not np.isfinite(data[FEATURES].to_numpy()).all():
+        raise ValueError("Feature values must be finite")
     if (data.Amount < 0).any():
         raise ValueError("Transaction amounts must be nonnegative")
     return data.sort_values("Time", kind="stable").reset_index(drop=True)
@@ -65,6 +67,35 @@ def review_table(frame, scores, capacities=(0.001, 0.005, 0.01, 0.02)):
     return pd.DataFrame(rows)
 
 
+def compare_review_policies(frame, scores, capacities=(0.001, 0.005, 0.01, 0.02)):
+    """Compare model alerts with amount-only and first-come review queues."""
+    policies = {
+        "model": np.asarray(scores),
+        "amount_only": frame.Amount.to_numpy(),
+        "first_come": -np.arange(len(frame)),
+    }
+    tables = []
+    for name, ranking in policies.items():
+        table = review_table(frame, ranking, capacities)
+        table.insert(0, "policy", name)
+        tables.append(table)
+    result = pd.concat(tables, ignore_index=True)
+    result["precision_lift"] = (result.precision / frame.Class.mean()).round(2)
+    return result
+
+
+def scenario_costs(table, total_fraud, review_cost, missed_fraud_cost, false_alarm_cost):
+    """Hypothetical costs only, not measured losses or savings."""
+    result = table.copy()
+    result["missed_fraud"] = total_fraud - result.fraud_found
+    result["hypothetical_cost"] = (
+        result.alerts * review_cost
+        + result.missed_fraud * missed_fraud_cost
+        + result.false_alarms * false_alarm_cost
+    ).round(2)
+    return result
+
+
 def evaluate(data, output):
     train, valid, test = split_by_time(data)
     models = {
@@ -95,9 +126,16 @@ def evaluate(data, output):
     }
     output.mkdir(parents=True, exist_ok=True)
     (output / "metrics.json").write_text(json.dumps(results, indent=2) + "\n")
-    review_table(test, scores).to_csv(output / "review_capacity.csv", index=False)
+    policies = compare_review_policies(test, scores)
+    policies.to_csv(output / "review_capacity.csv", index=False)
+    scenario = scenario_costs(
+        policies, int(test.Class.sum()),
+        review_cost=5, missed_fraud_cost=200, false_alarm_cost=10,
+    )
+    scenario.to_csv(output / "hypothetical_cost_scenario.csv", index=False)
     print(json.dumps(results, indent=2))
-    print(pd.read_csv(output / "review_capacity.csv").to_string(index=False))
+    print(policies.to_string(index=False))
+    print("Financial cost figures use hypothetical assumptions only.")
     return results
 
 
