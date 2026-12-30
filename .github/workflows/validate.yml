@@ -71,3 +71,17 @@ jobs:
           assert Path('test_output/error/amount_band_audit.csv').is_file()
           print('Error audit checks passed')
           PY
+      - name: Check chronological stability pipeline
+        run: |
+          python time_stability.py test_output/fixture.csv --output test_output/time
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          t = pd.read_csv('test_output/time/time_windows.csv')
+          assert len(t) == 4
+          assert t.transactions.sum() == 80
+          assert t.fraud.sum() == 7 or t.fraud.sum() == 8
+          assert t.start_time_seconds.is_monotonic_increasing
+          assert Path('test_output/time/summary.json').is_file()
+          print('Time-window pipeline passed')
+          PY
