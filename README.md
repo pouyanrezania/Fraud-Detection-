@@ -8,7 +8,9 @@ I am expanding this project from a small synthetic fraud-alert exercise into a r
 
 I added a separate [real-data experiment and reproducibility guide](REAL_DATA.md), [Python evaluation code](real_data_risk.py), and [small unit tests](tests/test_risk.py). The new experiment uses chronological train, validation and test periods, compares a baseline with gradient boosting, and reports precision and recall at different review capacities.
 
-**Real-data model results are pending.** I have not yet run the complete public CSV, and I will not claim any real-data performance or financial savings until those results are reproduced and checked.
+**Real-data results are now available.** I ran the original 284,807-row CSV with a chronological train/validation/test split. The held-out test contained 56,962 transactions and 75 fraud labels. The selected logistic regression achieved **0.7436 average precision** and **0.9820 ROC-AUC**. Reviewing the highest-risk 0.5% (285 alerts) included **64 of 75 labeled frauds** and **221 false alarms**. These are retrospective findings, not proven financial savings.
+
+See [verified results, baselines and limitations](VERIFIED_RESULTS.md), [measured metrics](real_results/metrics.json) and [review-capacity results](real_results/review_capacity.csv).
 
 ## Earlier synthetic proof of concept
 
