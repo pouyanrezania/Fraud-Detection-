@@ -27,6 +27,10 @@ I tested validation-only Platt calibration on the original real dataset. The hel
 
 At a 0.5% review budget on the real held-out data, the calibrated model ranked **64 of 75 fraud cases** in **285 alerts**, leaving **11 missed frauds** and **221 false alarms**. A 400-resample bootstrap gave a **77.5%–92.9%** percentile interval for recall, subject to iid-resampling limitations. I also audited missed frauds by transaction-amount band. See [error analysis and operational interpretation](ERROR_AUDIT.md), [reproducible script](error_audit.py), and [measured outputs](error_results/error_audit.json).
 
+## Stability over time
+
+I evaluated the same calibrated model in four sequential held-out windows. **Average precision fell from 0.8848 in the first window to 0.3880 in the fourth**, and top-0.5%-queue recall fell from **95.7% to 63.6%**. These results are a reason to investigate monitoring and drift, not proof of drift: the public dataset covers roughly two days and the windows contain few frauds. See [the time-window audit](TIME_STABILITY_REPORT.md), [reproducible code](time_stability.py), and [measured window metrics](time_results/time_windows.csv).
+
 ## Earlier synthetic proof of concept
 
 # Payment Fraud Detection | Which Alerts Are Worth Reviewing?
