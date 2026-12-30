@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - run: python -m compileall -q fraud_model.py
+      - run: python -m compileall -q fraud_model.py real_data_risk.py tests
       - run: python fraud_model.py | tee model_output.txt
       - name: Check expected sample results
         run: |
@@ -29,3 +29,5 @@ jobs:
           assert rows.Predicted_Class.eq(rows.Fraud_Probability >= 0.5).all()
           print('Fraud sample checks passed')
           PY
+      - name: Test risk ranking and time split
+        run: python -m unittest discover -s tests -v
