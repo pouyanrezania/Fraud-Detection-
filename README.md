@@ -1,3 +1,17 @@
+# Fraud Detection and Financial Risk Analysis
+
+I am expanding this project from a small synthetic fraud-alert exercise into a reproducible study using anonymized transactions collected by Worldline and ULB. My goal is to connect fraud predictions to the practical decisions made by a financial risk team: how many transactions to review, how many frauds may be found, and how many legitimate customers may be flagged.
+
+## Real transaction analysis
+
+**Source:** [Worldline / ULB credit card fraud dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). The published dataset has 284,807 transactions, including 492 labeled frauds. These are source statistics, not results from my model.
+
+I added a separate [real-data experiment and reproducibility guide](REAL_DATA.md), [Python evaluation code](real_data_risk.py), and [small unit tests](tests/test_risk.py). The new experiment uses chronological train, validation and test periods, compares a baseline with gradient boosting, and reports precision and recall at different review capacities.
+
+**Real-data model results are pending.** I have not yet run the complete public CSV, and I will not claim any real-data performance or financial savings until those results are reproduced and checked.
+
+## Earlier synthetic proof of concept
+
 # Payment Fraud Detection | Which Alerts Are Worth Reviewing?
 
 I wanted to know what a reviewer would actually see if I changed the alert threshold. I used 2,500 synthetic payments and kept 625 for testing. Only 32 of those test payments had a fraud label.
