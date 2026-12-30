@@ -59,3 +59,13 @@ The script also exports `hypothetical_cost_scenario.csv`. Its default inputs are
 GitHub Actions runs the synthetic example and unit tests, including the policy and cost arithmetic. This verifies that the code runs and the small test cases behave as expected. It **does not** validate real-world predictive performance. That requires the original ULB CSV and an executed, held-out evaluation.
 
 Before treating this as a company-ready solution, I would also investigate duplicate or related transactions across time splits, score calibration, review delays, changes in fraud prevalence, and whether delayed labels would have been known at decision time. The published data lacks customer and merchant identifiers, so several of these checks cannot be completed with this dataset alone.
+
+## Offline management dashboard
+
+After running the real-data experiment, run `python risk_dashboard.py`. It creates
+`real_results/risk_dashboard.html`, an offline report showing the test metrics
+and fraud-review tradeoffs for all three policies. Open the HTML file in any browser.
+
+The dashboard is generated only from measured test outputs. It cannot display
+real-data results until the original dataset has been run successfully. The
+illustrative cost scenario remains in its own CSV and is not presented as savings.
