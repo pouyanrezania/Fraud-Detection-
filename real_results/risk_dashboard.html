@@ -1,7 +1,57 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fraud Risk | Verified ULB Analysis</title><style>body{font:16px system-ui,Arial,sans-serif;max-width:1050px;margin:35px auto;padding:0 20px;color:#172437;background:#fafcff}h1{font-size:32px}p{line-height:1.6}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{border:1px solid #dce5ef;background:white;padding:20px;border-radius:12px}.metric strong{display:block;font-size:26px;margin-top:8px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:12px;border-bottom:1px solid #e1e8ef}th{background:#edf3f8}.note{padding:15px;border-left:4px solid #6a809a;background:#eef3f7}a{color:#175c96}</style></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fraud Risk | Verified ULB Analysis</title><style>body{font:16px system-ui,Arial,sans-serif;max-width:1050px;margin:35px auto;padding:0 20px;color:#172437;background:#fafcff}h1{font-size:32px}p{line-height:1.6}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.metric{border:1px solid #dce5ef;background:white;padding:20px;border-radius:12px}.metric strong{display:block;font-size:26px;margin-top:8px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:12px;border-bottom:1px solid #e1e8ef}th{background:#edf3f8}.note{padding:15px;border-left:4px solid #6a809a;background:#eef3f7}a{color:#175c96}select{padding:9px 20px;font:inherit;border:1px solid #8ba5b9;border-radius:8px}svg{width:100%;height:auto}#decision{padding:18px;background:#def5ee;border-radius:10px;color:#0d453c}</style></head><body>
 <h1>Fraud Detection & Financial Risk Analysis</h1><p>Verified retrospective evaluation of anonymized Worldline / ULB transactions. The model was selected on a separate validation period and evaluated on a held-out chronological test period.</p>
-<div class="metrics"><div class="metric">Source transactions<strong>284,807</strong></div><div class="metric">Test transactions<strong>56,962</strong></div><div class="metric">Test ROC-AUC<strong>0.9820</strong></div><div class="metric">Test average precision<strong>0.7436</strong></div></div>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="536" viewBox="0 0 1040 536" role="img"><title>Credit card fraud review at four queue sizes</title>
+<rect x="0" y="0" width="1040" height="536" rx="18" fill="#0c2036"/>
+<text x="34" y="44" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#f4f9ff" text-anchor="start">Credit Card Fraud Detection</text>
+<text x="1002" y="42" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#66e3ca" text-anchor="end">POUYAN REZANIA</text>
+<text x="35" y="78" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#b4c9dd" text-anchor="start">56,962 test transactions    /    75 labeled fraud cases    /    0.5% review capacity</text>
+<rect x="34" y="103" width="234" height="105" rx="10" fill="#193551"/>
+<text x="52" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">Sent for review</text>
+<text x="52" y="185" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#f4f9ff" text-anchor="start">285</text>
+<rect x="280" y="103" width="234" height="105" rx="10" fill="#193551"/>
+<text x="298" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">Fraud cases found</text>
+<text x="298" y="185" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#66e3ca" text-anchor="start">64 of 75</text>
+<rect x="526" y="103" width="234" height="105" rx="10" fill="#193551"/>
+<text x="544" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">False alarms</text>
+<text x="544" y="185" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#ffc489" text-anchor="start">221</text>
+<rect x="772" y="103" width="234" height="105" rx="10" fill="#193551"/>
+<text x="790" y="135" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">Recall</text>
+<text x="790" y="185" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#66e3ca" text-anchor="start">85.3%</text>
+<text x="34" y="252" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#f4f9ff" text-anchor="start">Transactions reviewed</text>
+<text x="285" y="252" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#f4f9ff" text-anchor="start">Fraud cases found out of 75</text>
+<text x="1000" y="252" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#f4f9ff" text-anchor="end">False alarms</text>
+<text x="36" y="294" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">57</text>
+<text x="145" y="294" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">0.1%</text>
+<rect x="285" y="278" width="453" height="16" rx="5" fill="#254361"/>
+<rect x="285" y="278" width="308" height="16" rx="5" fill="#89aedd"/>
+<text x="761" y="294" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">51</text>
+<text x="999" y="294" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#f4f9ff" text-anchor="end">6</text>
+<text x="36" y="335" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#66e3ca" text-anchor="start">285</text>
+<text x="145" y="335" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">0.5%</text>
+<rect x="285" y="319" width="453" height="16" rx="5" fill="#254361"/>
+<rect x="285" y="319" width="387" height="16" rx="5" fill="#66e3ca"/>
+<text x="761" y="335" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#66e3ca" text-anchor="start">64</text>
+<text x="999" y="335" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#f4f9ff" text-anchor="end">221</text>
+<text x="36" y="376" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">570</text>
+<text x="145" y="376" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">1.0%</text>
+<rect x="285" y="360" width="453" height="16" rx="5" fill="#254361"/>
+<rect x="285" y="360" width="393" height="16" rx="5" fill="#89aedd"/>
+<text x="761" y="376" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">65</text>
+<text x="999" y="376" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#f4f9ff" text-anchor="end">505</text>
+<text x="36" y="417" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">1,140</text>
+<text x="145" y="417" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#b4c9dd" text-anchor="start">2.0%</text>
+<rect x="285" y="401" width="453" height="16" rx="5" fill="#254361"/>
+<rect x="285" y="401" width="399" height="16" rx="5" fill="#89aedd"/>
+<text x="761" y="417" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#89aedd" text-anchor="start">66</text>
+<text x="999" y="417" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#f4f9ff" text-anchor="end">1,074</text>
+<rect x="34" y="440" width="972" height="2" rx="0" fill="#284660"/>
+<text x="35" y="479" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#66e3ca" text-anchor="start">Doubling the queue from 285 to 570 added one fraud case and 284 false alarms.</text>
+<text x="35" y="512" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#b4c9dd" text-anchor="start">ULB / Worldline   ·   September 2013   ·   Historical test   ·   Class-weighted logistic regression</text>
+</svg>
+<h2>How many transactions can the team review?</h2>
+<label for="capacity">Review limit </label><select id="capacity"><option>57</option><option selected>285</option><option>570</option><option>1140</option></select>
+<p id="decision" aria-live="polite"></p><div class="metrics"><div class="metric">Source transactions<strong>284,807</strong></div><div class="metric">Test transactions<strong>56,962</strong></div><div class="metric">Test ROC-AUC<strong>0.9820</strong></div><div class="metric">Test average precision<strong>0.7436</strong></div></div>
 <h2>Fraud review workload</h2><p>Only 75 test transactions were labeled as fraud. The table shows how many would appear in a queue when transactions are ranked by the chosen policy.</p><div class="scroll"><table><thead><tr><th>Policy</th><th>Review budget</th><th>Alerts</th><th>Fraud found</th><th>False alarms</th><th>Precision</th><th>Recall</th></tr></thead><tbody><tr><td>Model</td><td>0.1%</td><td>57</td><td>51</td><td>6</td><td>89.5%</td><td>68.0%</td></tr>
 <tr><td>Model</td><td>0.5%</td><td>285</td><td>64</td><td>221</td><td>22.5%</td><td>85.3%</td></tr>
 <tr><td>Model</td><td>1.0%</td><td>570</td><td>65</td><td>505</td><td>11.4%</td><td>86.7%</td></tr>
@@ -9,5 +59,18 @@
 <tr><td>Amount only</td><td>0.5%</td><td>285</td><td>1</td><td>284</td><td>0.35%</td><td>1.3%</td></tr>
 <tr><td>First come</td><td>0.5%</td><td>285</td><td>0</td><td>285</td><td>0%</td><td>0%</td></tr></tbody></table></div>
 <h2>Operational interpretation</h2><p>At 0.5% capacity, the model prioritized 64 of 75 labeled frauds in 285 alerts. Amount-only review found 1 and first-come review found 0 at the same capacity. Increasing the queue beyond 0.5% adds many false alarms for relatively few additional frauds in this historical test sample.</p>
-<div class="note"><strong>Limits:</strong> This is a two-day 2013 dataset, not current production traffic. Labeled fraud found in a review queue is not prevented financial loss. The source contains 1,081 exact duplicate rows, which were retained for this initial benchmark. Cost assumptions are hypothetical; probability calibration and deduplication sensitivity remain open checks.</div>
-<p>See <a href="../VERIFIED_RESULTS.md">methodology and caveats</a> and <a href="review_capacity.csv">full measured review results</a>. Dataset source: <a href="https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud">Worldline / ULB</a>.</p></body></html>
+<div class="note"><strong>Limits:</strong> This is a two-day 2013 dataset, not current production traffic. Labeled fraud found in a review queue is not prevented financial loss. The source contains 1,081 exact duplicate rows, which were retained for this initial benchmark. See the repository for calibration and duplicate sensitivity checks.</div>
+<p>See <a href="https://github.com/pouyanrezania/Fraud-Detection-/blob/main/VERIFIED_RESULTS.md">methodology and caveats</a> and <a href="https://github.com/pouyanrezania/Fraud-Detection-/blob/main/real_results/review_capacity.csv">full measured review results</a>. Dataset source: <a href="https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud">Worldline / ULB</a>.</p><script>
+const capacity = document.querySelector('#capacity');
+const decision = document.querySelector('#decision');
+const rows = Array.from(document.querySelectorAll('tbody tr')).slice(0,4);
+function update(){
+ const row = rows[capacity.selectedIndex];
+ for(const item of rows) item.style.background = item === row ? '#def5ee' : '';
+ const values = Array.from(row.cells, cell => cell.textContent);
+ const [,share,alerts,found,falseAlarms,precision,recall] = values;
+ decision.textContent = 'At '+share+' capacity, '+alerts+' reviews include '+found+' labeled fraud cases and '+falseAlarms+' false alarms. '+(75-found)+' fraud cases remain outside the queue. Precision is '+precision+' and recall is '+recall+'.';
+}
+capacity.addEventListener('change', update);
+update();
+</script></body></html>
