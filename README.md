@@ -1,125 +1,30 @@
-# Fraud Detection with Machine Learning and Power BI
+# Payment Fraud Detection | Which Alerts Are Worth Reviewing?
 
-## About Project
+I wanted to know what a reviewer would actually see if I changed the alert threshold. I used 2,500 synthetic payments and kept 625 for testing. Only 32 of those test payments had a fraud label.
 
-This project demonstrates a fraud detection workflow using machine learning and Power BI.
+| Cutoff | Alerts | Fraud cases found | False alarms | Missed cases |
+|---|---:|---:|---:|---:|
+| 0.50 | 1 | 1 | 0 | 31 |
+| 0.20 | 16 | 7 | 9 | 25 |
 
-The project use Python for cleaning data, training a model and checking the result. In the final part, the prediction results can be used in Power BI to build an analytical dashboard.
+The lower cutoff caught six more cases at the cost of nine additional false alarms. Even then I missed most of the positive cases. These are results from a practice dataset. I wouldn't use either cutoff for real payments without further testing.
 
-The dataset used in this project is synthetic and intended for demonstration and portfolio purposes.
+## How I ran the comparison
 
-## Tools
+1. In [fraud_model.py](fraud_model.py), I left the transaction ID out of the features. I used a stratified split to keep the fraud share similar in both groups.
+2. I put StandardScaler and logistic regression in a pipeline. That way the scaler learned from training rows only.
+3. I used predict_proba to score each payment once. Changing the cutoff changes the alerts without retraining the model.
+4. I checked both thresholds with a confusion matrix. ROC-AUC was 0.7243 and average precision was 0.2519. The table above helps me understand the workload behind the scores.
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-- Jupyter Notebook
-- Power BI
+![Test results at the 0.50 cutoff](confusion_matrix.png)
 
-## Dataset
+## Try it
 
-The project has a small sample dataset with transaction information.
+Run in the repository folder with Python 3.12.
 
-The target column is `Class`.
+~~~bash
+python3 -m pip install -r requirements.txt
+python3 fraud_model.py
+~~~
 
-- 0 means normal transaction
-- 1 means fraud transaction
-
-The sample data is synthetic and created specifically for this project.
-
-## Machine Learning
-
-I used Logistic Regression as a baseline classification model for this project.
-
-The data is divided to training and testing parts. The model is trained with training data and then it predict the test data.
-
-The project checks:
-
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-- Confusion Matrix
-
-For fraud detection, recall is important because the model should not miss too many fraud transaction.
-
-## Power BI
-
-After model prediction, the Python code save a file called:
-
-`fraud_prediction_results.csv`
-
-This file can be imported to Power BI.
-
-The dashboard can show:
-
-- Total Transactions
-- Total Fraud
-- Fraud Percentage
-- Average Amount
-- Fraud vs Normal
-- Actual vs Predicted
-- Fraud by Hour
-- Fraud by Amount
-
-The DAX measures are inside the `dashboard` folder.
-
-## Project Structure
-
-```text
-fraud-detection-powerbi/
-│
-├── data/
-│ └── fraud_sample.csv
-│
-├── notebooks/
-│ └── fraud_detection.ipynb
-│
-├── src/
-│ └── fraud_model.py
-│
-├── dashboard/
-│ ├── powerbi_measures.txt
-│ └── dashboard_layout.md
-│
-├── README.md
-├── requirements.txt
-└── .gitignore
-```
-
-## How to Run
-
-Install the packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the Python file:
-
-```bash
-python src/fraud_model.py
-```
-
-After running the code, `fraud_prediction_results.csv` will be created inside the data folder.
-
-## What I Learned
-
-I practiced how to clean transaction data and train a classification model.
-
-I also practiced how to evaluate model results with different metrics and prepare Python outputs for Power BI.
-
-This project reinforced that high accuracy alone is not enough, especially when fraudulent transactions are much less common than legitimate ones.
-
-## Future Work
-
-I can improve this project later by using:
-
-- Random Forest
-- XGBoost
-- SMOTE
-- Hyperparameter tuning
-- ROC-AUC
-- More Power BI visuals
+[Prediction rows](fraud_prediction_results.csv) use 0.50 for Predicted_Class. Compare Actual_Class with Fraud_Probability to try another cutoff. I also included [a Power BI exercise](dashboard_layout.md). To choose a cutoff for deployment, I'd use a validation set and leave a new test set untouched.
